@@ -8,7 +8,7 @@ export function Brand(){
   const {t,lang}=useUI()
   return <a className="brand flex items-center" href="#home" aria-label={centre.name[lang]+t(' · Home',' · होम')}>
     <img width="61" height="52" alt="" src="./road.svg"/>
-    <span>{centre.brand[lang]}<small>{t('ADTC · BARHULI','एडीटीसी · बरहुली')}</small></span>
+    <span>{centre.name[lang]}</span>
   </a>
 }
 export function Modal({children,wide=false,title}) {
@@ -34,7 +34,7 @@ export function Modal({children,wide=false,title}) {
 export function WhatsApp(){
  return <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M5 23.5a13 13 0 1 1 4 4L3 29Z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round"/><path fill="currentColor" d="M11 9q1-1 2 .5l1.4 3q.3.7-1 2.1-.5.5 0 1.2 2 3.2 5.1 4.2.7.2 1.7-1.5.6-.7 1.3-.4l3 1.5c.8.6-.2 3.4-2.1 3.9-3.5.9-11.4-3.3-13.1-9.4Q8.5 11 11 9Z"/></svg>
 }
-export const waLink = message => 'https://wa.me/'+centre.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(message)
+export const waLink = (message,number=centre.whatsapp) => 'https://wa.me/'+number.replace(/\D/g,'')+'?text='+encodeURIComponent(message)
 export function ContactAction({wa=false, floating=false}) {
  const {t,show}=useUI()
  const number = wa?centre.whatsapp:centre.phone

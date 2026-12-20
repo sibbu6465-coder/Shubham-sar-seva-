@@ -1,6 +1,7 @@
 import React, {useRef,useState} from 'react'
 import { CircleCheck, Download, MessageSquareText, Sunrise, Sun, Sunset, Clock3 } from 'lucide-react'
 import { batches, courseFor, courses, money, validate, phoneDigits } from './model.js'
+import {coursePhoto} from './Courses.jsx'
 import { centre } from './config.js'
 import { useUI, picture, Modal, waLink } from './shared.jsx'
 
@@ -118,7 +119,7 @@ export function Admission({course}){
    <div className="steps flex gap-2" role="progressbar" aria-valuemin="1" aria-valuenow={step+1} aria-valuemax="4" aria-label={t('Admission step','प्रवेश का चरण')}>{steps.map((s,i)=><i key={s} className={i<=step?'on':''}/>)}</div>
    <h3 className="step-title" ref={title} tabIndex="-1"><span>{step+1}/4</span>{steps[step]}</h3>
    {step===0&&<div className="choices grid gap-2">
-     {courses.map(c=><label key={c.id} className={'choice '+(data.course===c.id?'selected':'')}><input type="radio" name="course" checked={data.course===c.id} onChange={()=>update('course',c.id)}/><img src={picture(c.id)} alt=""/><span>{c.name[lang]}</span><b>{money(c.fee)}</b></label>)}
+     {courses.map(c=><label key={c.id} className={'choice '+(data.course===c.id?'selected':'')}><input type="radio" name="course" checked={data.course===c.id} onChange={()=>update('course',c.id)}/><img src={picture(coursePhoto(c.id))} alt=""/><span>{c.name[lang]}</span><b>{money(c.fee)}</b></label>)}
      <FieldError name="course"/>
    </div>}
    {step===1&&<Details form={form}/>}

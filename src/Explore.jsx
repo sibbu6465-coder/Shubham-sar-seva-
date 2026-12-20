@@ -1,9 +1,29 @@
 import React, {useState} from 'react'
-import { UserRoundCheck, CarFront, Route, Presentation, MonitorSmartphone, ShieldCheck, Maximize2, ChevronLeft, ChevronRight, Check, X, Box, TrafficCone, Languages, BookOpen, ClipboardList, MapPin, Clock3, MapPinned } from 'lucide-react'
+import { UserRoundCheck, CarFront, Route, Presentation, MonitorSmartphone, ShieldCheck, Maximize2, ChevronLeft, ChevronRight, Check, X, Box, Languages, BookOpen, MapPin, Clock3, MapPinned, Phone, Mail, ArrowUpRight } from 'lucide-react'
 import { centre } from './config.js'
 import {quiz} from './model.js'
-import { useUI, Modal, picture, ContactAction } from './shared.jsx'
+import { useUI, Modal, picture, WhatsApp, waLink } from './shared.jsx'
 import {Enquiry} from './forms.jsx'
+
+function Leadership(){
+ const {t,lang}=useUI()
+ return <section className="wrap leadership space" id="leadership" aria-labelledby="leadership-heading">
+   <p className="kicker">{t('Our leadership','हमारा नेतृत्व')}</p>
+   <h2 id="leadership-heading">{t('Director & Centre Manager','निदेशक और केन्द्र प्रबंधक')}</h2>
+   <p className="muted">{t('Meet the people who lead Shubham Accredited Driver Training Centre, Barhuli.','बरहुली के शुभम् प्रत्यायन चालन प्रशिक्षण केन्द्र के नेतृत्व से मिलें।')}</p>
+   <div className="leaders grid">
+    {centre.leadership.map(({role,name,portrait})=>
+     <div className="leader" key={role[0]}>
+      <img src={picture(portrait)} width="900" height="945" loading="lazy" alt={name[lang]+', '+role[lang]}/>
+      <div><p className="kicker">{role[lang]}</p>
+       <h3>{name[lang]}</h3>
+       <p className="muted" lang={lang?'en':'hi'}>{name[1-lang]} · {role[1-lang]}</p>
+      </div>
+     </div>
+    )}
+   </div>
+ </section>
+}
 
 export function About(){
  const {t,show,lang}=useUI()
@@ -18,34 +38,24 @@ export function About(){
    ['safety',ShieldCheck,'Road safety','सड़क सुरक्षा']
  ].filter(([key])=>centre.approvedFeatures.includes(key))
  return <>
-  <section id="about" className="wrap block-space">
+  <section id="about" className="wrap block-space" aria-labelledby="about-name">
     <div className="about-grid grid items-center">
       <div className="about-photo"><img alt={t('Entrance to ','प्रवेश द्वार · ')+centre.name[lang]} width="911" height="666" loading="lazy" src={picture('campus')}/></div>
       <div>
-       <p className="kicker">{centre.name[lang]}</p>
-       <h2>{t('Why choose us?','हमें क्यों चुनें?')}</h2>
+       <p className="kicker">{t('About Us','हमारे बारे में')}</p>
+       <h2 id="about-name">{centre.name[lang]}</h2>
        <p className="muted">{t(
         'At our Barhuli centre, you can practise turns, parking and hill starts on a dedicated track. Driving simulators let you get familiar with the controls before taking the wheel.',
         'बरहुली में हमारे ट्रैक पर आप मोड़ लेने, पार्किंग करने और चढ़ाई पर गाड़ी बढ़ाने का अभ्यास कर सकते हैं। गाड़ी चलाने से पहले सिम्युलेटर पर उसके नियंत्रणों को समझ सकते हैं।'
        )}</p>
-       <ul className="benefits">{[t('Seven courses with fees listed upfront','सात कोर्स और उनके शुल्क एक जगह'),t('Practical and theory classes in every course','हर कोर्स में प्रैक्टिकल और थ्योरी'),t('Apply in Hindi or English','हिंदी या अंग्रेज़ी में आवेदन')].map((line,i)=>{const Icon=[CarFront,BookOpen,Languages][i];return <li key={line}><Icon size={19}/>{line}</li>})}</ul>
-       <button className="btn solid" onClick={()=>show('admission')}><ClipboardList size={19}/>{t('Apply Now','आवेदन करें')}</button>
+       <a className="link" href="#leadership">{t('Meet our leadership','हमारे नेतृत्व से मिलें')}<ArrowUpRight size={17}/></a>
+       <h3>{t('Why choose us?','हमें क्यों चुनें?')}</h3>
+       <ul className="benefits"><li><BookOpen/>{t('Practical and theory classes in all seven courses','सभी सात कोर्स में प्रैक्टिकल और थ्योरी')}</li><li><Languages/>{t('Applications in Hindi and English','हिंदी और अंग्रेज़ी में आवेदन')}</li></ul>
+       <div className="flex flex-wrap gap-4"><button className="btn solid" onClick={()=>show('admission')}>{t('Apply Now','आवेदन करें')}</button><button className="btn outline" onClick={()=>show('vehicle')}><Box size={18}/>{t('3D training car','3D प्रशिक्षण कार')}</button></div>
       </div>
     </div>
   </section>
-  <div className="learning-band">
-    <svg className="journey" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
-     <path d="M-80 70Q110 280 370 166T843 148T1500 78" stroke="#562092" strokeWidth="70" fill="none"/>
-     <path className="moving-line" d="M-80 70Q110 280 370 166T843 148T1500 78" stroke="#b986ec" strokeDasharray="25 18" strokeWidth="3" fill="none"/>
-    </svg>
-    <div className="wrap flex items-center justify-between gap-4">
-     <div><p className="kicker">{t('Interactive learning','खेल-खेल में सीखें')}</p><h2>{t('Ready for the road?','सफ़र के लिए तैयार हैं?')}</h2></div>
-     <div className="flex flex-wrap gap-3">
-      <button className="btn yellow" onClick={()=>show('quiz')}><TrafficCone/>{t('Road safety quiz','सड़क सुरक्षा क्विज़')}</button>
-      <button className="btn glass" onClick={()=>show('vehicle')}><Box/>{t('Explore in 3D','3D में देखें')}</button>
-     </div>
-    </div>
-  </div>
+  <Leadership/>
   <section id="facilities" className="wrap block-space">
    <div>
     <h2><i className="accent"/>{t('Facilities & Gallery','सुविधाएँ और गैलरी')}</h2>
@@ -116,9 +126,22 @@ export function Contact(){
      </div>
      <div className="contact-line"><MapPin/><span>{t('Location','स्थान')}<b>{centre.address[lang]}</b></span></div>
      <div className="contact-line"><Clock3/><span>{t('Opening hours','खुलने का समय')}<b>{centre.hours[lang]||t('To be confirmed','पुष्टि बाकी है')}</b></span></div>
-     <div className="grid field-row gap-4"><ContactAction/><ContactAction wa/></div>
-     {map&&<iframe loading="lazy" className="map" title={t('Barhuli area map','बरहुली का नक्शा')} src={'https://www.google.com/maps?q='+place+'&z=13&output=embed'} referrerPolicy="no-referrer-when-downgrade"/>}
-     <div className="map-links flex items-center flex-wrap gap-4"><button className="btn outline compact" onClick={()=>setMap(!map)}><MapPinned size={19}/>{map?t('Hide map','नक्शा छिपाएँ'):t('Show area map','नक्शा देखें')}</button><a className="link" href={'https://www.google.com/maps/search/?api=1&query='+place} target="_blank" rel="noreferrer">Google Maps</a></div>
+     <div className="contact-line"><Mail/><span>{t('Admissions and enquiries','प्रवेश और पूछताछ')}<b><a href={'mailto:'+centre.email}>{centre.email}</a></b></span></div>
+     <div className="phone-list">
+      {centre.numbers.map((number,i)=><div key={number} className="phone-row">
+       <a href={'tel:'+number} aria-label={t('Call ','कॉल करें ')+number}>
+        <Phone size={19}/><span>{i===0?t('Official mobile','आधिकारिक मोबाइल'):t('Call us','कॉल करें')}<b dir="ltr">{number.slice(3)}</b></span>
+       </a>
+       <a className="whatsapp-link" aria-label={t('Chat on WhatsApp at ','WhatsApp पर चैट करें ')+number}
+          target="_blank" rel="noreferrer" href={waLink(t('Hello, I would like to ask about driving courses at Shubham.','नमस्ते, मुझे शुभम् के ड्राइविंग कोर्स के बारे में जानकारी चाहिए।'),number)}><WhatsApp/>WhatsApp</a>
+      </div>)}
+     </div>
+     {map&&<iframe loading="lazy" className="map" id="centre-map" title={t('Shubham training centre in Barhuli','बरहुली में शुभम् प्रशिक्षण केन्द्र')} src={'https://www.google.com/maps?q='+place+'&z=17&output=embed'} referrerPolicy="no-referrer-when-downgrade"/>}
+     <div className="map-links flex items-center flex-wrap gap-4">
+      <button className="btn outline compact" aria-expanded={map} onClick={()=>setMap(!map)}><MapPinned size={19}/>{map?t('Hide map','नक्शा छिपाएँ'):t('Show map','नक्शा देखें')}</button>
+      <a className="link" href={'https://maps.google.com/?q='+centre.mapQuery} target="_blank" rel="noreferrer">Google Maps<ArrowUpRight size={16}/></a>
+      <a className="link" href={'https://www.google.com/maps/dir/?api=1&destination='+place} target="_blank" rel="noreferrer">{t('Get directions','रास्ता देखें')}<ArrowUpRight size={16}/></a>
+     </div>
     </div>
     <Enquiry inline/>
    </div>

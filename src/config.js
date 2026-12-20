@@ -1,16 +1,22 @@
 // Publish only centre-confirmed details. Use international format for telephone numbers.
+const numbers = ['+918931014594', '+919839367071', '+918299473497']
 export const centre = {
   name: ['Shubham Accredited Driver Training Centre', 'शुभम् प्रत्यायन चालन प्रशिक्षण केन्द्र'],
-  brand: ['Shubham', 'शुभम्'],
-  operator: ['Shubham Sarv Seva', 'शुभम् सर्व सेवा'],
-  phone: '',
-  whatsapp: '',
+  operator: ['Shubham Sarva Seva', 'शुभम् सर्व सेवा'],
+  numbers,
+  phone: numbers[0],
+  whatsapp: numbers[0],
+  email: 'shubhamsarvaseva@gmail.com',
   hours: ['', ''],
-  address: ['Barhuli, Chandauli, Uttar Pradesh, India', 'बरहुली, चन्दौली, उत्तर प्रदेश, भारत'],
-  mapQuery: 'Barhuli, Chandauli, Uttar Pradesh, India',
+  address: ['758F+458, Barhuli, Chandauli, Uttar Pradesh 232120, India', '758F+458, बरहुली, चन्दौली, उत्तर प्रदेश 232120, भारत'],
+  mapQuery: '25.264868,83.173302',
+  leadership: [
+    {name:['Mr. Arvind Kumar Singh','श्री अरविन्द कुमार सिंह'],role:['Director','निदेशक'],portrait:'director'},
+    {name:['Mr. Pradeep Kumar Singh','श्री प्रदीप कुमार सिंह'],role:['Centre Manager','केन्द्र प्रबंधक'],portrait:'manager'}
+  ],
   // Set to a trusted HTTPS handler that accepts the same JSON format for static hosting.
   submissionUrl: './api/requests',
-  approvedFeatures: ['tracks', 'simulators'],
+  approvedFeatures: ['tracks', 'classrooms', 'simulators', 'safety'],
   // Use only approved campus photos with faces and location stamps excluded from the assets.
   gallery: [
     ['campus', 'Centre entrance', 'केन्द्र का प्रवेश द्वार'],
