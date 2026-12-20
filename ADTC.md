@@ -1,6 +1,6 @@
-# ADTC Barhuli
+# Shubham Accredited Driver Training Centre, Barhuli
 
-A bilingual driving course catalogue, enquiry service and admissions website for Barhuli, Uttar Pradesh. The interface uses React, Tailwind CSS, Framer Motion, Lucide and Three.js.
+Operated by Shubham Sarv Seva. A bilingual driving course catalogue, enquiry service and admissions website for Barhuli, Uttar Pradesh. The interface uses React, Tailwind CSS, Framer Motion, Lucide and Three.js.
 
 ## Run the included build
 
@@ -36,9 +36,9 @@ Edit `src/config.js` and rebuild after each change.
 
 - Add the phone and WhatsApp numbers with country code and both translations of opening hours. Empty numbers open the enquiry form with an availability notice.
 - Replace the Barhuli area map query with the confirmed street address or coordinates. The area map is loaded only after a visitor chooses to display it.
-- The gallery uses generated illustrations. Replace the WebP files with approved centre photographs and update gallery entries before enabling `verifiedPhotos`. Use a new filename for the gallery vehicle if the hero is to stay unchanged.
-- The facilities list starts empty. Add only confirmed keys to `approvedFeatures`. Supported keys are `instructors`, `vehicles`, `tracks`, `classrooms`, `simulators` and `safety`.
-- Check the fees, training requirements and translated course titles in `src/model.js`. Keep the static fallback text in `index.html` in sync. Batch choices express preferences. They do not guarantee an appointment.
+- The gallery contains 14 photographs from the Barhuli centre. Keep faces, GPS stamps and embedded metadata out of new photos. The hero and course images remain illustrative.
+- The campus photographs show driving tracks and simulators. Add only confirmed keys to `approvedFeatures`. Supported keys are `instructors`, `vehicles`, `tracks`, `classrooms`, `simulators` and `safety`.
+- Keep the centre name and operator in sync with the title and structured data in `index.html`. Check the fees, training requirements and translated course titles in `src/model.js`. Keep the static fallback text in `index.html` in sync. Batch choices express preferences. They do not guarantee an appointment.
 - Speech requires an available English or Hindi system voice. The 3D viewer uses WebGL and shows an example image when unsupported. The quiz follows [Delhi Traffic Police safety guidance](https://www.traffic.delhipolice.gov.in/en/general-safety-guidelines).
 
 ## Requests and privacy
