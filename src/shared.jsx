@@ -5,9 +5,10 @@ export const UI = createContext(null)
 export const useUI = () => useContext(UI)
 export const picture = id => './images/' + id + '.webp'
 export function Brand(){
-  return <a className="brand flex items-center" href="#home" aria-label="ADTC Barhuli">
+  const {t,lang}=useUI()
+  return <a className="brand flex items-center" href="#home" aria-label={centre.name[lang]+t(' · Home',' · होम')}>
     <img width="61" height="52" alt="" src="./road.svg"/>
-    <span>ADTC<small>BARHULI</small></span>
+    <span>{centre.brand[lang]}<small>{t('ADTC · BARHULI','एडीटीसी · बरहुली')}</small></span>
   </a>
 }
 export function Modal({children,wide=false,title}) {
@@ -41,7 +42,7 @@ export function ContactAction({wa=false, floating=false}) {
  const icon = wa?<WhatsApp/>:<Phone size={floating?24:21} fill={floating?'currentColor':'none'}/>
  const props = {className:(floating?'float-action ':'contact-action ')+(wa?'wa':'call'), title:label, 'aria-label':floating?label:undefined}
  const content = <>{icon}{!floating&&<span>{label}<b>{number||t('Number pending','नंबर अभी उपलब्ध नहीं है')}</b></span>}</>
- if(number) return <a {...props} href={wa?waLink(t('Hello ADTC, I’d like to know about driving courses.','नमस्ते, मुझे ड्राइविंग कोर्स की जानकारी चाहिए।')):'tel:'+number} target={wa?'_blank':undefined} rel="noreferrer">{content}</a>
+ if(number) return <a {...props} href={wa?waLink(t('Hello Shubham ADTC, I’d like to know about driving courses.','नमस्ते, मुझे ड्राइविंग कोर्स की जानकारी चाहिए।')):'tel:'+number} target={wa?'_blank':undefined} rel="noreferrer">{content}</a>
  return <button {...props} onClick={()=>show('enquiry',{channel:label})}>{content}</button>
 }
 export function MiniLocation(){

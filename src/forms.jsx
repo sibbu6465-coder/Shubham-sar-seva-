@@ -6,7 +6,7 @@ import { useUI, picture, Modal, waLink } from './shared.jsx'
 
 function makeSummary(data, lang) {
  const course=courseFor(data.course)
- return ['ADTC Barhuli',data.kind==='admission'?['Admission request','प्रवेश अनुरोध'][lang]:['Enquiry','पूछताछ'][lang],
+ return [centre.name[lang],data.kind==='admission'?['Admission request','प्रवेश अनुरोध'][lang]:['Enquiry','पूछताछ'][lang],
    course?course.name[lang]+' • '+money(course.fee):'', data.name.trim(), '+91 '+phoneDigits(data.phone),
    data.kind==='admission'?batches[data.batch][lang]:data.message.trim()].filter(Boolean).join('\n')
 }

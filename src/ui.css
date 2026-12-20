@@ -118,14 +118,13 @@ dd{text-align:right;font-weight:600;overflow-wrap:anywhere}
  .about-grid{grid-template-columns:1fr 1.25fr}
  .gallery{grid-template-columns:1fr 1fr}
  .gallery button:first-child{grid-row:span 1;grid-column:span 2}
- .gallery button:first-child img{object-position:50% 42%}
  .course-actions .btn{margin-right:0}
  .assist{margin-top:.7rem}
 }
 @media(max-width:760px){
  :root{--nav:70px;--space:3.3rem}
  .brand img{width:43px}
- .brand span{font-size:1.54rem}
+ .brand span{font-size:1.35rem}
  .header-in,.header-actions{gap:.7rem}
  .header-actions .btn{font-size:.93rem;min-height:42px;padding:.65rem 1rem}
  .theme{width:30px}
@@ -191,7 +190,10 @@ dd{text-align:right;font-weight:600;overflow-wrap:anywhere}
  .header-actions,.header-in{gap:.72rem}
  .brand{gap:.2rem}
  .brand img{width:39px}
- .brand span{font-size:1.43rem}
+ .brand span{font-size:1.15rem}
+ .brand small{font-size:.52rem;letter-spacing:.03em}
+ .facilities div{padding:.75rem;gap:.42rem;line-height:1.35;font-size:.9rem}
+ .facilities svg{width:21px;height:21px}
  .language{font-size:.94rem;gap:.26rem}
  .language svg{width:17px}
  .header-actions .btn{padding:.6rem .87rem;font-size:.88rem;border-radius:10px}
@@ -248,6 +250,13 @@ dd{text-align:right;font-weight:600;overflow-wrap:anywhere}
  .gallery span svg{display:none}
  .comparison dl{font-size:.87rem}
  .comparison .btn{font-size:.87rem}
+}
+@media(max-width:910px){
+ .gallery button:last-child:nth-child(even){grid-column:span 2}
+}
+@media(max-width:359px){
+ .site-header .brand img{display:none}
+ .header-actions .btn{font-size:.82rem;padding-inline:.55rem}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

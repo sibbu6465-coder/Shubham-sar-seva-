@@ -4,6 +4,7 @@ import {motion, MotionConfig} from 'framer-motion'
 import {Menu, X, Globe2, Moon, Sun, Volume2, Square, Accessibility, ClipboardPenLine, BookOpen, Gauge, Settings2} from 'lucide-react'
 import {UI, useUI, Brand, MiniLocation, ContactAction, Modal, picture} from './shared.jsx'
 import {courses} from './model.js'
+import {centre} from './config.js'
 import {Courses, Compare} from './Courses.jsx'
 import {About, Quiz, Photo, Contact} from './Explore.jsx'
 import {Admission,Enquiry} from './forms.jsx'
@@ -146,7 +147,7 @@ function App(){
    const locale=lang?'hi-IN':'en-IN'
    const voice=voices.find(v=>v.lang===locale)||voices.find(v=>v.lang.startsWith(locale.slice(0,2)))
    if(voices.length&&!voice)return unavailable()
-   const lines=[t('Welcome to ADTC Barhuli. Learn to drive with confidence. Here are our courses and fees.','ए डी टी सी बरहुली में आपका स्वागत है। आत्मविश्वास के साथ ड्राइविंग सीखें। ये हैं हमारे कोर्स और शुल्क।'),
+   const lines=[t('Welcome to '+centre.name[lang]+' in Barhuli. Learn to drive with confidence. Here are our courses and fees.',centre.name[lang]+' बरहुली में आपका स्वागत है। आत्मविश्वास के साथ ड्राइविंग सीखें। ये हैं हमारे कोर्स और शुल्क।'),
     ...courses.map(c=>c.name[lang]+'. '+c.fee+t(' rupees. ',' रुपये। ')+c.practical+t(' practical classes and ',' प्रैक्टिकल और ')+c.theory+t(' theory classes.',' थ्योरी कक्षाएँ।')),
     t('Choose Enquire now to ask about a course, or Apply Now to start your application.','जानकारी के लिए पूछताछ करें या आवेदन के लिए आवेदन करें दबाएँ।')]
    function play(i){
@@ -160,7 +161,7 @@ function App(){
    }
    setSpeaking(true);play(0)
  }
- useEffect(()=>{document.documentElement.lang=lang?'hi-IN':'en-IN';stop();feedback('')},[lang])
+ useEffect(()=>{document.documentElement.lang=lang?'hi-IN':'en-IN';document.title=centre.name[lang]+(lang?' | बरहुली':' | Barhuli');stop();feedback('')},[lang])
  useEffect(()=>{
    const root=document.documentElement
    root.classList.toggle('light',!dark)

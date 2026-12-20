@@ -6,7 +6,9 @@ import { useUI, Modal, picture, ContactAction } from './shared.jsx'
 import {Enquiry} from './forms.jsx'
 
 export function About(){
- const {t,show}=useUI()
+ const {t,show,lang}=useUI()
+ const [expanded,setExpanded]=useState(false)
+ const photos=expanded?centre.gallery:centre.gallery.slice(0,5)
  const features=[
    ['instructors',UserRoundCheck,'Instructors','प्रशिक्षक'],
    ['vehicles',CarFront,'Training vehicles','प्रशिक्षण वाहन'],
@@ -18,11 +20,14 @@ export function About(){
  return <>
   <section id="about" className="wrap block-space">
     <div className="about-grid grid items-center">
-      <div className="about-photo"><img alt={t('Learner practising with an instructor','प्रशिक्षक के साथ अभ्यास')} loading="lazy" src={picture('practice')}/>{!centre.verifiedPhotos&&<small>{t('Illustrative image','प्रतीकात्मक चित्र')}</small>}</div>
+      <div className="about-photo"><img alt={t('Entrance to ','प्रवेश द्वार · ')+centre.name[lang]} width="911" height="666" loading="lazy" src={picture('campus')}/></div>
       <div>
-       <p className="kicker">{t('About ADTC Barhuli','एडीटीसी बरहुली के बारे में')}</p>
+       <p className="kicker">{centre.name[lang]}</p>
        <h2>{t('Why choose us?','हमें क्यों चुनें?')}</h2>
-       <p className="muted">{t('From a first car lesson to heavy vehicle training, ADTC Barhuli brings practical and theory classes together. Compare the number of practical and theory classes before you decide.','पहली बार कार चलाना सीखने से लेकर ड्राइविंग कौशल सुधारने तक, एडीटीसी बरहुली में प्रैक्टिकल और थ्योरी दोनों हैं। कोर्स चुनने से पहले कक्षाओं की संख्या और शुल्क जानें।')}</p>
+       <p className="muted">{t(
+        'At our Barhuli centre, you can practise turns, parking and hill starts on a dedicated track. Driving simulators let you get familiar with the controls before taking the wheel.',
+        'बरहुली में हमारे ट्रैक पर आप मोड़ लेने, पार्किंग करने और चढ़ाई पर गाड़ी बढ़ाने का अभ्यास कर सकते हैं। गाड़ी चलाने से पहले सिम्युलेटर पर उसके नियंत्रणों को समझ सकते हैं।'
+       )}</p>
        <ul className="benefits">{[t('Seven courses with fees listed upfront','सात कोर्स और उनके शुल्क एक जगह'),t('Practical and theory classes in every course','हर कोर्स में प्रैक्टिकल और थ्योरी'),t('Apply in Hindi or English','हिंदी या अंग्रेज़ी में आवेदन')].map((line,i)=>{const Icon=[CarFront,BookOpen,Languages][i];return <li key={line}><Icon size={19}/>{line}</li>})}</ul>
        <button className="btn solid" onClick={()=>show('admission')}><ClipboardList size={19}/>{t('Apply Now','आवेदन करें')}</button>
       </div>
@@ -44,12 +49,25 @@ export function About(){
   <section id="facilities" className="wrap block-space">
    <div>
     <h2><i className="accent"/>{t('Facilities & Gallery','सुविधाएँ और गैलरी')}</h2>
-    {!centre.verifiedPhotos&&<p className="muted">{t('These images illustrate driver training. Centre photos and facility details are awaiting confirmation.','ये चित्र ड्राइविंग प्रशिक्षण के उदाहरण हैं। केंद्र की तस्वीरों और सुविधाओं की पुष्टि बाकी है।')}</p>}
+    <p className="muted gallery-intro">{t('Explore the practice tracks and simulators at our Barhuli campus.','हमारे बरहुली परिसर के अभ्यास ट्रैक और सिम्युलेटर देखें।')}</p>
     {features.length>0&&<div className="facilities grid">{features.map(([key,Icon,en,hi])=><div key={key}><Icon/>{t(en,hi)}</div>)}</div>}
-    <div id="gallery" className="gallery grid gap-4">{centre.gallery.map(([id,en,hi],i)=>
-     <button key={id} aria-label={t(en,hi)+(!centre.verifiedPhotos?t(' · Illustrative image',' · प्रतीकात्मक चित्र'):'')} onClick={()=>show('photo',{index:i})}>
+    <div id="gallery" className="gallery grid gap-4">{photos.map(([id,en,hi],i)=>
+     <button key={id} aria-label={t(en,hi)} onClick={()=>show('photo',{index:i})}>
        <img alt="" loading="lazy" src={picture(id)}/><span>{t(en,hi)}<Maximize2 size={19}/></span>
      </button>)}</div>
+    {centre.gallery.length>5&&<div className="gallery-toggle flex justify-center">
+     <button type="button" className="btn outline" aria-controls="gallery" aria-expanded={expanded}
+      onClick={()=>{
+       setExpanded(!expanded)
+       requestAnimationFrame(()=>{
+        const target=document.getElementById('gallery').children[expanded?0:5]
+        target.focus({preventScroll:true})
+        target.scrollIntoView({block:'start'})
+       })
+      }}>
+      {expanded?t('Show fewer photos','कम तस्वीरें देखें'):t('View all '+centre.gallery.length+' photos','सभी '+centre.gallery.length+' तस्वीरें देखें')}
+     </button>
+    </div>}
    </div>
   </section>
  </>
@@ -62,7 +80,7 @@ export function Photo({index}){
    <img className="lightbox" src={picture(item[0])} alt={item[1+lang]}/>
    <div className="photo-nav flex items-center justify-between gap-3">
     <button className="round" aria-label={t('Previous','पिछला')} onClick={()=>choose((i+n-1)%n)}><ChevronLeft/></button>
-    <span aria-live="polite">{i+1} / {n} {!centre.verifiedPhotos&&t('· Illustrative image','· प्रतीकात्मक चित्र')}</span>
+    <span aria-live="polite">{i+1} / {n}</span>
     <button className="round" aria-label={t('Next','अगला')} onClick={()=>choose((i+1)%n)}><ChevronRight/></button>
    </div>
  </Modal>
@@ -92,6 +110,10 @@ export function Contact(){
    <h2><i className="accent"/>{t('Contact Us','संपर्क करें')}</h2>
    <div className="contact-grid grid gap-6">
     <div className="details">
+     <div className="contact-name">
+      <h3>{centre.name[lang]}</h3>
+      <p className="muted">{lang?centre.operator[lang]+' द्वारा संचालित':'Operated by '+centre.operator[lang]}</p>
+     </div>
      <div className="contact-line"><MapPin/><span>{t('Location','स्थान')}<b>{centre.address[lang]}</b></span></div>
      <div className="contact-line"><Clock3/><span>{t('Opening hours','खुलने का समय')}<b>{centre.hours[lang]||t('To be confirmed','पुष्टि बाकी है')}</b></span></div>
      <div className="grid field-row gap-4"><ContactAction/><ContactAction wa/></div>
