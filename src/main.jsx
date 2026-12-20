@@ -85,7 +85,6 @@ function Hero(){
  return <section className="hero" id="home">
   <Road/>
   <div className="glow"/>
-  <picture className="hero-image"><source media="(max-width:760px)" srcSet={picture('learner-sm')}/><img width="1536" height="1024" fetchPriority="high" src={picture('learner')} alt={t('A smiling learner holding her car keys beside an instructor and training car','ड्राइविंग प्रशिक्षक और ट्रेनिंग कार के साथ चाबी दिखाती शिक्षार्थी')}/></picture>
   <div className="wrap hero-wrap">
    <motion.div initial={quiet?false:{opacity:.7,y:9}} animate={{opacity:1,y:0}} transition={{duration:.5}} className="hero-copy">
     <MiniLocation/>
@@ -101,6 +100,7 @@ function Hero(){
      <button className="assist-settings" onClick={()=>show('settings')} aria-label={t('Accessibility settings','सुगम्यता सेटिंग्स')} title={t('Accessibility settings','सुगम्यता सेटिंग्स')}><Settings2 size={19}/></button>
     </div>
    </motion.div>
+   <img className="hero-image" width="595" height="380" fetchPriority="high" src={picture('car')} alt={t('White training car with a learner sign','एल चिन्ह वाली सफ़ेद प्रशिक्षण कार')}/>
   </div>
   <svg className="hero-edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
    <path fill="#ffcc00" d="M565 100Q990 117 1440 2V100Z"/>

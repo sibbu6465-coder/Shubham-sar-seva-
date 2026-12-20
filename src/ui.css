@@ -65,14 +65,12 @@ dd{text-align:right;font-weight:600;overflow-wrap:anywhere}
 .swatches{display:flex;gap:.8rem}
 .swatches button{width:31px;height:31px;border-radius:50%;border:1px solid #aaa}
 .swatches [aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}
-@media(min-width:1800px){.hero-image{right:calc((100% - 1800px) / 2);mask-image:linear-gradient(90deg,#000 93%,transparent)}}
 @media(max-width:1220px){
  .wrap{width:90%}
  nav{gap:1.1rem}
  .header-in{gap:1rem}
  .header-actions{gap:.65rem}
  .header-actions .btn{padding-inline:1rem}
- .hero-image{width:55%}
  .hero-actions .btn{padding-inline:1.35rem}
  .course-info{padding:1.2rem}
  .lessons{gap:.55rem;font-size:.875rem}
@@ -97,8 +95,6 @@ dd{text-align:right;font-weight:600;overflow-wrap:anywhere}
  h1:lang(hi){font-size:4.8vw}
  .hero-actions{gap:.7rem;margin-top:1.6rem}
  .hero-actions .btn{font-size:.985rem;min-height:51px;padding:.8rem 1.1rem}
- .hero-image{width:56.5%}
- .hero-image img{transform-origin:right bottom;transform:scaleY(1.04)}
  .hero-copy .location{font-size:.875rem}
  .translation{font-size:1.28rem}
  .course-strip{--count:2}
@@ -110,7 +106,6 @@ dd{text-align:right;font-weight:600;overflow-wrap:anywhere}
  .gallery{grid-template-columns:1.15fr 1fr 1fr}
 }
 @media(min-width:761px) and (max-width:910px){
- .hero-image{width:56%}
  .hero-actions .btn{font-size:.91rem;padding:.85rem}
  .hero-actions .btn svg{width:18px}
  .hero-wrap{min-height:424px}
@@ -128,11 +123,9 @@ dd{text-align:right;font-weight:600;overflow-wrap:anywhere}
  .header-in,.header-actions{gap:.7rem}
  .header-actions .btn{font-size:.93rem;min-height:42px;padding:.65rem 1rem}
  .theme{width:30px}
- .hero{display:flex;flex-direction:column}
- .hero-wrap{order:1;padding-block:2.75rem .1rem;min-height:0;justify-content:center;text-align:center}
+ .hero-wrap{flex-direction:column;padding-block:2.75rem 3.5rem;min-height:0;justify-content:center;text-align:center}
  .hero-copy{max-width:100%}
- .hero-image{order:2;position:relative;width:min(92%,560px);align-self:flex-end;margin-top:-1.4rem}
- .hero-image img{transform:none}
+ .hero-image{width:min(78vw,390px)}
  .hero-road{top:32%;height:70%;width:150%;left:-42%}
  .hero-edge{height:44px}
  .hero .location{font-size:.895rem;padding:.34rem .83rem}
@@ -200,7 +193,6 @@ dd{text-align:right;font-weight:600;overflow-wrap:anywhere}
  .hamburger{width:30px}
  .hero-actions .btn{font-size:.92rem;min-height:50px;padding:.77rem .95rem;gap:.44rem;border-radius:11px}
  .hero-actions .btn svg{width:18px}
- .hero-image{margin-top:-.6rem;width:96%}
  .hero-wrap{padding-top:2.25rem}
  .hero-edge{height:33px}
  .hero-road{top:40%;height:61%;width:170%;left:-48%}
