@@ -23,9 +23,10 @@ function check(text,background,label){
 for(const selector of [':root {',':root.dark{',':root:not(.light){']){
  test('Headings, body copy and benefits are readable in '+selector,t=>{
   const vars=palette(selector)
-  const ratios=['purple','ink','muted','accent'].map(key=>check(vars[key],vars.paper,key))
+  const ratios=['primary','ink','muted','accent'].map(key=>check(vars[key],vars.paper,key))
   t.diagnostic('Minimum text contrast '+Math.min(...ratios).toFixed(2)+' to 1')
-  check(vars.accent,vars.soft,'Benefit icons')
+  check(vars.accent,vars.soft,'Benefit icons and WhatsApp buttons')
+  for(const key of ['ink','muted','accent'])check(vars[key],vars.surface,'Leadership '+key)
  })
 }
 test('About, gallery and footer paint foreground and background together',()=>{
